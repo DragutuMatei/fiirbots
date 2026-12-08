@@ -66,7 +66,7 @@ function Competitions() {
                 </div>
                 
                 {/* flex-grow împinge conținutul de sub descriere (data/rezultate) mereu jos */}
-                <p className="text-gray-700 mb-4 flex-grow">{comp.description}</p>
+                <p className="text-gray-700 mb-4 flex-grow whitespace-pre-line">{comp.description}</p>
                 
                 <div className="flex flex-wrap items-center gap-2 mt-auto">
                   <span className="bg-lavender text-navy text-xs px-3 py-1 rounded-full font-medium">Participare: {comp.date}</span>
@@ -95,7 +95,7 @@ function Competitions() {
                 </div>
                 
                 {/* flex-grow împinge conținutul de sub descriere (data/rezultate) mereu jos */}
-                <p className="text-gray-700 mb-4 flex-grow">{comp.description}</p>
+                <p className="text-gray-700 mb-4 flex-grow whitespace-pre-line">{comp.description}</p>
                 
                 <div className="flex flex-wrap items-center gap-2 mt-auto">
                   <span className="bg-lavender text-navy text-xs px-3 py-1 rounded-full font-medium">Participare: {comp.date}</span>

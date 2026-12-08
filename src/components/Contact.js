@@ -65,9 +65,6 @@ function Contact() {
                 <a href="https://facebook.com/fiirbots" className="bg-navy text-skyblue p-3 rounded-full hover:bg-purple transition">
                   <i className="fab fa-facebook-f w-6 h-6" />
                 </a>
-                <a href="https://twitter.com/fiirbots" className="bg-navy text-skyblue p-3 rounded-full hover:bg-purple transition">
-                  <i className="fab fa-twitter w-6 h-6" />
-                </a>
                 <a href="https://linkedin.com/company/fiirbots" className="bg-navy text-skyblue p-3 rounded-full hover:bg-purple transition">
                   <i className="fab fa-linkedin-in w-6 h-6" />
                 </a>
