@@ -1,11 +1,16 @@
 import React, { useState } from 'react';
 import { Link as ScrollLink } from 'react-scroll';
 import { Link, useNavigate } from 'react-router-dom';
-import { auth } from '../firebase';
+import { useAuthState } from 'react-firebase-hooks/auth';
+import { auth, isAdminEmail } from '../firebase';
+import { useEventsSettings } from '../eventsStore';
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const user = auth.currentUser;
+  const [authUser] = useAuthState(auth);
+  const eventsSettings = useEventsSettings();
+  const showEvents = Boolean(eventsSettings?.sectionVisible || (authUser?.email && isAdminEmail(authUser.email)));
   const navigate = useNavigate();
 
   const handleSignOut = async () => {
@@ -64,6 +69,7 @@ function Navbar() {
           <ScrollLink to="despre" smooth={true} duration={500} className="nav-link text-cream hover:text-skyblue transition cursor-pointer">Despre</ScrollLink>
           <ScrollLink to="proiecte" smooth={true} duration={500} className="nav-link text-cream hover:text-skyblue transition cursor-pointer">Proiecte</ScrollLink>
           <ScrollLink to="competitii" smooth={true} duration={500} className="nav-link text-cream hover:text-skyblue transition cursor-pointer">Competiții</ScrollLink>
+          {showEvents && <ScrollLink to="evenimente" smooth={true} duration={500} className="nav-link text-cream hover:text-skyblue transition cursor-pointer">Evenimente</ScrollLink>}
           <ScrollLink to="echipa" smooth={true} duration={500} className="nav-link text-cream hover:text-skyblue transition cursor-pointer">Echipa</ScrollLink>
           <ScrollLink to="contact" smooth={true} duration={500} className="nav-link text-cream hover:text-skyblue transition cursor-pointer">Contact</ScrollLink>
           {user && (
@@ -87,6 +93,7 @@ function Navbar() {
             <ScrollLink to="despre" smooth={true} duration={500} className="text-cream hover:text-skyblue transition cursor-pointer" onClick={() => setIsOpen(false)}>Despre</ScrollLink>
             <ScrollLink to="proiecte" smooth={true} duration={500} className="text-cream hover:text-skyblue transition cursor-pointer" onClick={() => setIsOpen(false)}>Proiecte</ScrollLink>
             <ScrollLink to="competitii" smooth={true} duration={500} className="text-cream hover:text-skyblue transition cursor-pointer" onClick={() => setIsOpen(false)}>Competiții</ScrollLink>
+            {showEvents && <ScrollLink to="evenimente" smooth={true} duration={500} className="text-cream hover:text-skyblue transition cursor-pointer" onClick={() => setIsOpen(false)}>Evenimente</ScrollLink>}
             <ScrollLink to="echipa" smooth={true} duration={500} className="text-cream hover:text-skyblue transition cursor-pointer" onClick={() => setIsOpen(false)}>Echipa</ScrollLink>
             <ScrollLink to="contact" smooth={true} duration={500} className="text-cream hover:text-skyblue transition cursor-pointer" onClick={() => setIsOpen(false)}>Contact</ScrollLink>
             {user && (

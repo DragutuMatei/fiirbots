@@ -38,8 +38,8 @@ function Competitions() {
     Planificat: 'bg-purple-100 text-purple-800',
   };
 
-  const nationalComps = competitions.filter(c => c.type === 'national').slice(0, showAll ? competitions.length : 2);
-  const internationalComps = competitions.filter(c => c.type === 'international').slice(0, showAll ? competitions.length : 2);
+  const nationalComps = competitions.filter(c => c.type === 'national').slice(0, showAll ? competitions.length : 3);
+  const internationalComps = competitions.filter(c => c.type === 'international').slice(0, showAll ? competitions.length : 3);
 
   return (
     <section id="competitii" className="py-20 bg-cream">
@@ -117,7 +117,7 @@ function Competitions() {
         
         {(showAll || competitions.length > 4) && (
           <div className="mt-16">
-            <h3 className="text-2xl font-bold text-navy mb-8 text-center">Calendar Competițional 2024 - 2026</h3>
+            <h3 className="text-2xl font-bold text-navy mb-8 text-center">Calendar Competițional 2023 - 2026</h3>
             <div className="overflow-x-auto">
               <table className="w-full bg-white rounded-xl shadow-lg">
                 <thead>

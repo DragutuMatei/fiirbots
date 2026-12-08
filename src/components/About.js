@@ -9,7 +9,7 @@ function About() {
           <div>
             <p className="text-navy text-lg mb-6">
               {/* FIIRBots este echipa de robotică a Facultății de Inginerie Industrială și Robotică din cadrul Universității Politehnica București, dedicată inovației și excelenței în domeniul roboticii. */}
-              FIIRBots este una dintre echipele de robotică susținute de Facultatea de Inginerie Industrială și Robotică, parte din departamentul Roboți și Sisteme de Producție., înființată în aprilie 2023 și în prezent este formată, din 39 studenți pasionați de robotică și inovație tehnologică.
+              FIIRBots este una dintre echipele de robotică susținute de Facultatea de Inginerie Industrială și Robotică, parte din departamentul Roboți și Sisteme de Producție, înființată în aprilie 2023 și în prezent este formată din peste 40 de studenți pasionați de robotică și inovație tehnologică.
             </p>
             <p className="text-navy text-lg mb-6">
               {/* Fondată în anul 2023, echipa noastră reunește studenți pasionați de robotică, automatizări și inteligență artificială, care lucrează împreună pentru a dezvolta soluții inovatoare și pentru a participa la competiții naționale și internaționale. */}
@@ -77,7 +77,7 @@ function About() {
               <span className="text-navy font-medium">Competiții</span>
             </div>
             <div className="bg-white p-6 rounded-xl shadow-md">
-              <span className="text-purple text-4xl font-bold block">14+</span>
+              <span className="text-purple text-4xl font-bold block">20+</span>
               <span className="text-navy font-medium">Premii Câștigate</span>
             </div>
           </div>

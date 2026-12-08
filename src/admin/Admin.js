@@ -8,6 +8,7 @@ import Papa from 'papaparse';
 import AddProject from './AddProject';
 import AddTeamMember from './AddTeamMember';
 import AddCompetition from './AddCompetition';
+import ManageEvents from './ManageEvents';
 
 function Admin() {
   const navigate = useNavigate();
@@ -240,6 +241,11 @@ function Admin() {
               </li>
             ))}
           </ul>
+        </div>
+
+        {/* EVENIMENTE */}
+        <div className="mt-12">
+          <ManageEvents />
         </div>
 
       </div>

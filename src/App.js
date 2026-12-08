@@ -7,6 +7,7 @@ import Hero from './components/Hero';
 import About from './components/About';
 import Projects from './components/Projects';
 import Competitions from './components/Competitions';
+import Events from './components/Events';
 import Team from './components/Team';
 import Contact from './components/Contact';
 import Login from './admin/Login';
@@ -27,6 +28,7 @@ function Home() {
       <About />
       <Projects />
       <Competitions />
+      <Events />
       <Team />
       <Contact />
     </>
@@ -56,6 +58,7 @@ function App() {
         <Route path="/despre" element={<About />} />
         <Route path="/proiecte" element={<Projects />} />
         <Route path="/competitii" element={<Competitions />} />
+        <Route path="/evenimente" element={<Events />} />
         <Route path="/echipa" element={<Team />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/login" element={<Login />} />
