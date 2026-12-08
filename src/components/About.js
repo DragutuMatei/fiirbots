@@ -1,6 +1,9 @@
 import React from 'react';
+import { useStats } from '../statsStore';
 
 function About() {
+  const stats = useStats();
+
   return (
     <section id="despre" className="py-20 bg-cream">
       <div className="container mx-auto px-6">
@@ -64,22 +67,12 @@ function About() {
         <div className="mt-16 bg-lavender bg-opacity-30 p-8 rounded-2xl shadow-lg">
           <h3 className="text-2xl font-bold text-navy mb-6 text-center">Statistici FIIRBots</h3>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-            <div className="bg-white p-6 rounded-xl shadow-md">
-              <span className="text-purple text-4xl font-bold block">40+</span>
-              <span className="text-navy font-medium">Membri Activi</span>
-            </div>
-            <div className="bg-white p-6 rounded-xl shadow-md">
-              <span className="text-purple text-4xl font-bold block">15+</span>
-              <span className="text-navy font-medium">Proiecte Finalizate</span>
-            </div>
-            <div className="bg-white p-6 rounded-xl shadow-md">
-              <span className="text-purple text-4xl font-bold block">20+</span>
-              <span className="text-navy font-medium">Competiții</span>
-            </div>
-            <div className="bg-white p-6 rounded-xl shadow-md">
-              <span className="text-purple text-4xl font-bold block">20+</span>
-              <span className="text-navy font-medium">Premii Câștigate</span>
-            </div>
+            {stats.map((s) => (
+              <div key={s.key} className="bg-white p-6 rounded-xl shadow-md">
+                <span className="text-purple text-4xl font-bold block">{s.value}</span>
+                <span className="text-navy font-medium">{s.label}</span>
+              </div>
+            ))}
           </div>
         </div>
       </div>

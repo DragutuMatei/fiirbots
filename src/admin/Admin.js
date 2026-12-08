@@ -9,6 +9,7 @@ import AddProject from './AddProject';
 import AddTeamMember from './AddTeamMember';
 import AddCompetition from './AddCompetition';
 import ManageEvents from './ManageEvents';
+import ManageStats from './ManageStats';
 
 function Admin() {
   const navigate = useNavigate();
@@ -191,6 +192,9 @@ function Admin() {
             </div>
           </form>
         </div>
+
+        {/* STATISTICI */}
+        <ManageStats counts={{ members: members.length, projects: projects.length, competitions: competitions.length }} />
 
         {/* PROIECTE */}
         <AddProject onAdd={fetchData} />
