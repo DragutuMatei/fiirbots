@@ -11,3 +11,8 @@ code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
 }
+
+/* Bootstrap subliniază toate linkurile; pe site linkurile sunt butoane și meniuri. */
+#root a {
+  text-decoration: none;
+}

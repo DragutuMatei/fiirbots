@@ -13,11 +13,11 @@ function About() {
             </p>
             <p className="text-navy text-lg mb-6">
               {/* Fondată în anul 2023, echipa noastră reunește studenți pasionați de robotică, automatizări și inteligență artificială, care lucrează împreună pentru a dezvolta soluții inovatoare și pentru a participa la competiții naționale și internaționale. */}
-              echipa noastră își propune să dezvolte proiecte de robotică și nu numai, în general proiecte din domeniul STEM, contribuind atât la avansul educational și dezvoltarea competențelor de lucru în echipă al studenților, cât și la promovarea facultății. Acest obiectiv este posibil cu ajutorul îndrumării coordonatorului nostru și cu sprijinul unei echipe interdisciplinare de studenți.
+              Echipa noastră își propune să dezvolte proiecte de robotică și nu numai, în general proiecte din domeniul STEM, contribuind atât la avansul educațional și dezvoltarea competențelor de lucru în echipă ale studenților, cât și la promovarea facultății. Acest obiectiv este posibil cu ajutorul îndrumării coordonatorului nostru și cu sprijinul unei echipe interdisciplinare de studenți.
             </p>
             <p className="text-navy text-lg">
               {/* Misiunea noastră este de a promova educația STEM, de a dezvolta proiecte de robotică avansată și de a forma viitori ingineri cu competențe practice în domeniul roboticii și al tehnologiilor emergente. */}
-              În echipa noastră pot să aplice și sunt primiți studenți de la toate specializările Facultății de Inginerie Industrială și Robotică, inclusiv studenți de la alte facultăți din Universitatea Politehnica București și nu numai. Fiind o echipă multi disciplinară primim studenți și din exteriorul universității deoarece FIIRBots este o echipă unde creativitatea și tehnologia se întâlnesc.
+              În echipa noastră pot să aplice și sunt primiți studenți de la toate specializările Facultății de Inginerie Industrială și Robotică, inclusiv studenți de la alte facultăți din Universitatea Politehnica București și nu numai. Fiind o echipă multidisciplinară, primim studenți și din exteriorul universității deoarece FIIRBots este o echipă unde creativitatea și tehnologia se întâlnesc.
 
             </p>
           </div>
@@ -73,7 +73,7 @@ function About() {
               <span className="text-navy font-medium">Proiecte Finalizate</span>
             </div>
             <div className="bg-white p-6 rounded-xl shadow-md">
-              <span className="text-purple text-4xl font-bold block">17+</span>
+              <span className="text-purple text-4xl font-bold block">20+</span>
               <span className="text-navy font-medium">Competiții</span>
             </div>
             <div className="bg-white p-6 rounded-xl shadow-md">

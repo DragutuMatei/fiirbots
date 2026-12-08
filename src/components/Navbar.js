@@ -65,12 +65,13 @@ function Navbar() {
             FIIR<span className="text-skyblue">Bots</span>
           </span>
         </ScrollLink>
-        <div className="hidden md:flex space-x-8">
+        <div className="hidden lg:flex items-center space-x-6 xl:space-x-8">
           <ScrollLink to="despre" smooth={true} duration={500} className="nav-link text-cream hover:text-skyblue transition cursor-pointer">Despre</ScrollLink>
           <ScrollLink to="proiecte" smooth={true} duration={500} className="nav-link text-cream hover:text-skyblue transition cursor-pointer">Proiecte</ScrollLink>
           <ScrollLink to="competitii" smooth={true} duration={500} className="nav-link text-cream hover:text-skyblue transition cursor-pointer">Competiții</ScrollLink>
           {showEvents && <ScrollLink to="evenimente" smooth={true} duration={500} className="nav-link text-cream hover:text-skyblue transition cursor-pointer">Evenimente</ScrollLink>}
           <ScrollLink to="echipa" smooth={true} duration={500} className="nav-link text-cream hover:text-skyblue transition cursor-pointer">Echipa</ScrollLink>
+          <ScrollLink to="sustine" smooth={true} duration={500} className="nav-link text-cream hover:text-skyblue transition cursor-pointer">Susține-ne</ScrollLink>
           <ScrollLink to="contact" smooth={true} duration={500} className="nav-link text-cream hover:text-skyblue transition cursor-pointer">Contact</ScrollLink>
           {user && (
             <>
@@ -79,7 +80,7 @@ function Navbar() {
             </>
           )}
         </div>
-        <div className="md:hidden">
+        <div className="lg:hidden">
           <button onClick={() => setIsOpen(!isOpen)} className="text-cream focus:outline-none">
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" />
@@ -88,13 +89,14 @@ function Navbar() {
         </div>
       </div>
       {isOpen && (
-        <div className="md:hidden bg-navy py-4 px-6">
+        <div className="lg:hidden bg-navy py-4 px-6">
           <div className="flex flex-col space-y-4">
             <ScrollLink to="despre" smooth={true} duration={500} className="text-cream hover:text-skyblue transition cursor-pointer" onClick={() => setIsOpen(false)}>Despre</ScrollLink>
             <ScrollLink to="proiecte" smooth={true} duration={500} className="text-cream hover:text-skyblue transition cursor-pointer" onClick={() => setIsOpen(false)}>Proiecte</ScrollLink>
             <ScrollLink to="competitii" smooth={true} duration={500} className="text-cream hover:text-skyblue transition cursor-pointer" onClick={() => setIsOpen(false)}>Competiții</ScrollLink>
             {showEvents && <ScrollLink to="evenimente" smooth={true} duration={500} className="text-cream hover:text-skyblue transition cursor-pointer" onClick={() => setIsOpen(false)}>Evenimente</ScrollLink>}
             <ScrollLink to="echipa" smooth={true} duration={500} className="text-cream hover:text-skyblue transition cursor-pointer" onClick={() => setIsOpen(false)}>Echipa</ScrollLink>
+            <ScrollLink to="sustine" smooth={true} duration={500} className="text-cream hover:text-skyblue transition cursor-pointer" onClick={() => setIsOpen(false)}>Susține-ne</ScrollLink>
             <ScrollLink to="contact" smooth={true} duration={500} className="text-cream hover:text-skyblue transition cursor-pointer" onClick={() => setIsOpen(false)}>Contact</ScrollLink>
             {user && (
               <>
