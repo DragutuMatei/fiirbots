@@ -2,6 +2,7 @@
 // Se folosesc o singură dată, din Admin → Evenimente → „Importă evenimentele inițiale”,
 // după care se gestionează din Firestore (colecția `events`).
 // sortDate (AAAA-LL-ZZ) stabilește ordinea; date este textul afișat pe site.
+// category: 'eveniment' (implicit), 'anual' (grupat după series) sau 'promovare'.
 
 const CLD = 'https://res.cloudinary.com/dcndk7eiv/image/upload';
 
@@ -17,19 +18,22 @@ const events = [
     imageUrl: `${CLD}/v1796757903/rrszk6jyzu4riex1vm0g.jpg`,
   },
   {
-    name: 'Stand ECDL',
+    name: 'Stand ECDL – 3DUTECH',
     date: '29 mai 2026',
     sortDate: '2026-05-29',
     location: 'București',
-    description: 'Am fost prezenți cu un stand la evenimentul ECDL, unde am prezentat proiectele de electronică ale echipei.',
-    highlights: ['Electronică'],
-    imageUrl: '',
+    description:
+      'În cadrul 3DUTECH, am fost prezenți cu un stand la evenimentul ECDL, unde am prezentat proiectele de electronică ale echipei.',
+    highlights: ['3DUTECH', 'Electronică'],
+    imageUrl: `${CLD}/v1796759499/wlakmcm0fxmawb89uphb.png`,
   },
   {
-    name: 'METAL SHOW & TIB 2026',
-    date: '2026',
-    sortDate: '2026-05-15',
-    location: 'Romexpo, București',
+    name: 'Metal Show & TIB 2026',
+    category: 'anual',
+    series: 'Metal Show & TIB',
+    date: '12-15 mai 2026',
+    sortDate: '2026-05-12',
+    location: 'ROMEXPO, Pavilion B2, București',
     description:
       'Am reprezentat Facultatea de Inginerie Industrială și Robotică la standul FIIR din cadrul celui mai mare târg de tehnică industrială din România.',
     highlights: ['Stand FIIR'],
@@ -37,6 +41,8 @@ const events = [
   },
   {
     name: 'Polifest 2026',
+    category: 'anual',
+    series: 'Polifest',
     date: 'martie 2026',
     sortDate: '2026-03-26',
     location: 'POLITEHNICA București',
@@ -47,16 +53,17 @@ const events = [
   },
   {
     name: 'Știrile Pro TV · iLikeIT',
-    date: 'anul universitar 2025-2026',
-    sortDate: '2026-01-01',
+    date: '10 decembrie 2024',
+    sortDate: '2024-12-10',
     location: 'Studioul Pro TV',
     description: 'Art-Robo și ChessBot au fost prezentați în direct, în studioul principalului jurnal de știri Pro TV, în rubrica iLikeIT.',
     highlights: ['Art-Robo', 'ChessBot', 'TV'],
     imageUrl: `${CLD}/v1796757915/tvh5p4deznyqiihyq9uf.jpg`,
-    hidden: true,
   },
   {
     name: 'Robofest 2025',
+    category: 'anual',
+    series: 'Robofest',
     date: '1-2 noiembrie 2025',
     sortDate: '2025-11-01',
     location: 'POLITEHNICA București',
@@ -77,6 +84,7 @@ const events = [
   },
   {
     name: 'SpaceFEST 2025',
+    category: 'promovare',
     date: '9-11 mai 2025',
     sortDate: '2025-05-09',
     location: '',
@@ -96,6 +104,8 @@ const events = [
   },
   {
     name: 'Polifest 2025',
+    category: 'anual',
+    series: 'Polifest',
     date: '3-5 aprilie 2025',
     sortDate: '2025-04-03',
     location: 'POLITEHNICA București',
@@ -106,6 +116,7 @@ const events = [
   },
   {
     name: 'Robotika Fest',
+    category: 'promovare',
     date: '23-24 noiembrie 2024',
     sortDate: '2024-11-23',
     location: 'Universitatea de Petrol și Gaze, Ploiești',
@@ -116,6 +127,8 @@ const events = [
   },
   {
     name: 'Robofest 2024',
+    category: 'anual',
+    series: 'Robofest',
     date: '1-3 noiembrie 2024',
     sortDate: '2024-11-01',
     location: 'POLITEHNICA București',
@@ -126,26 +139,30 @@ const events = [
   },
   {
     name: 'Noaptea Muzeelor 2024',
+    category: 'promovare',
     date: '18 mai 2024',
     sortDate: '2024-05-18',
     location: 'Muzeul Universității POLITEHNICA București',
     description:
       'Am participat ca expozanți alături de OSFIIR: exponatele muzeului reprezentau trecutul, iar roboții noștri aduceau noul, creând o punte între tradiție și inovație.',
     highlights: ['Mailman', 'Plowie', 'Art-Robo'],
-    imageUrl: '',
+    imageUrl: `${CLD}/v1796759503/mtu7vtflsmdjguzziufs.webp`,
   },
   {
     name: 'Astrofest 2024',
+    category: 'promovare',
     date: '17 mai 2024',
     sortDate: '2024-05-17',
     location: 'Crângași, București',
     description:
       'Eveniment dedicat explorării spațiului, unde am explicat unui public divers, de la copii la adulți, legătura dintre robotică și misiunile spațiale.',
     highlights: ['Mailman', 'Plowie'],
-    imageUrl: '',
+    imageUrl: `${CLD}/v1796759502/yddvuvls6veg7iy6c2lk.webp`,
   },
   {
     name: 'Polifest 2024',
+    category: 'anual',
+    series: 'Polifest',
     date: '18-20 aprilie 2024',
     sortDate: '2024-04-18',
     location: 'POLITEHNICA București',
@@ -156,6 +173,8 @@ const events = [
   },
   {
     name: 'FIRST Tech Challenge – voluntariat',
+    category: 'anual',
+    series: 'FIRST Tech Challenge – voluntariat',
     date: 'în fiecare an, ianuarie – martie',
     sortDate: '2024-01-15',
     location: 'România',

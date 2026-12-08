@@ -9,6 +9,19 @@ export const DEFAULT_EVENTS_SETTINGS = { sectionVisible: false, hiddenYears: [] 
 export const eventsSettingsRef = () => doc(db, 'settings', 'events');
 export const eventsCollection = () => collection(db, 'events');
 
+// Categorii: evenimente punctuale, evenimente anuale (grupate pe serie, ex. „Polifest”)
+// și alte evenimente de promovare (afișate compact, într-un singur bloc).
+export const EVENT_CATEGORIES = [
+  { key: 'eveniment', label: 'Evenimente' },
+  { key: 'anual', label: 'Evenimente anuale' },
+  { key: 'promovare', label: 'Alte evenimente de promovare' },
+];
+
+export const eventCategory = (event) =>
+  EVENT_CATEGORIES.some((c) => c.key === event.category) ? event.category : 'eveniment';
+
+export const eventSeries = (event) => (event.series || event.name || '').trim();
+
 export const eventYear = (event) => {
   const year = parseInt(String(event.sortDate || '').slice(0, 4), 10);
   return Number.isNaN(year) ? null : year;

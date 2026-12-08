@@ -3,6 +3,9 @@ import { addDoc, deleteDoc, doc, serverTimestamp, setDoc, updateDoc } from 'fire
 import { db } from '../firebase';
 import {
   DEFAULT_EVENTS_SETTINGS,
+  EVENT_CATEGORIES,
+  eventCategory,
+  eventSeries,
   eventsCollection,
   eventsSettingsRef,
   eventYear,
@@ -14,6 +17,8 @@ import seedEvents from '../data/events';
 
 const EMPTY_FORM = {
   name: '',
+  category: 'eveniment',
+  series: '',
   date: '',
   sortDate: '',
   location: '',
@@ -115,6 +120,8 @@ function ManageEvents() {
     setImageFile(null);
     setForm({
       name: event.name || '',
+      category: eventCategory(event),
+      series: event.series || '',
       date: event.date || '',
       sortDate: event.sortDate || '',
       location: event.location || '',
@@ -139,6 +146,8 @@ function ManageEvents() {
       const imageUrl = imageFile ? await uploadImageToCloudinary(imageFile) : form.imageUrl.trim();
       const data = {
         name: form.name.trim(),
+        category: form.category,
+        series: form.category === 'anual' ? form.series.trim() || form.name.trim() : '',
         date: form.date.trim(),
         sortDate: form.sortDate,
         location: form.location.trim(),
@@ -195,6 +204,11 @@ function ManageEvents() {
   };
 
   const years = [...new Set(events.map(eventYear).filter(Boolean))].sort((a, b) => b - a);
+  const seriesNames = [...new Set(events.filter((e) => eventCategory(e) === 'anual').map(eventSeries))].sort();
+  const categoryLabel = (event) => {
+    const label = EVENT_CATEGORIES.find((c) => c.key === eventCategory(event)).label;
+    return eventCategory(event) === 'anual' ? `${label} · ${eventSeries(event)}` : label;
+  };
   const publicCount = settings.sectionVisible ? events.filter((e) => !isEventHidden(e, settings)).length : 0;
   const input = 'w-full p-3 border border-gray-300 rounded-lg';
 
@@ -239,6 +253,27 @@ function ManageEvents() {
         </h3>
         <form onSubmit={handleSubmit} className="space-y-4">
           <input type="text" placeholder="Nume eveniment" className={input} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required />
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <select className={input} value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })}>
+                {EVENT_CATEGORIES.map((c) => (
+                  <option key={c.key} value={c.key}>{c.label}</option>
+                ))}
+              </select>
+              <span className="text-xs text-gray-500">Unde apare pe site</span>
+            </div>
+            {form.category === 'anual' && (
+              <div>
+                <input type="text" list="event-series" placeholder="Serie (ex. Polifest)" className={input} value={form.series} onChange={(e) => setForm({ ...form, series: e.target.value })} required />
+                <datalist id="event-series">
+                  {seriesNames.map((s) => (
+                    <option key={s} value={s} />
+                  ))}
+                </datalist>
+                <span className="text-xs text-gray-500">Edițiile cu aceeași serie apar împreună, într-o singură carte</span>
+              </div>
+            )}
+          </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <input type="text" placeholder="Data afișată (ex. 3-5 aprilie 2025)" className={input} value={form.date} onChange={(e) => setForm({ ...form, date: e.target.value })} />
             <div>
@@ -297,6 +332,7 @@ function ManageEvents() {
                 <div>
                   <div className="font-semibold text-gray-800 text-lg">{event.name}</div>
                   <div className="text-sm text-gray-500">{event.date || event.sortDate}</div>
+                  <div className="text-xs text-purple font-medium">{categoryLabel(event)}</div>
                 </div>
               </div>
               <div className="flex flex-wrap w-full lg:w-auto gap-3 justify-end items-center">
