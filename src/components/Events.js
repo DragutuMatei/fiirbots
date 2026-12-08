@@ -176,18 +176,27 @@ function SeriesCard({ name, editions, isHiddenFn }) {
   );
 }
 
-// Alte evenimente de promovare: poze generale + listă compactă.
+// Alte evenimente de promovare: până la 4 poze generale + listă compactă.
+// Blocul are înălțime fixă pe desktop; lista derulează dacă sunt mai multe evenimente decât încap.
+const PHOTO_LAYOUTS = {
+  1: { grid: 'grid-cols-1 grid-rows-1', first: '' },
+  2: { grid: 'grid-cols-2 grid-rows-1', first: '' },
+  3: { grid: 'grid-cols-2 grid-rows-2', first: 'col-span-2' },
+  4: { grid: 'grid-cols-2 grid-rows-2', first: '' },
+};
+
 function PromotionBlock({ events, isHiddenFn }) {
-  const photos = events.filter((e) => e.imageUrl);
+  const photos = events.filter((e) => e.imageUrl).slice(0, 4);
+  const layout = PHOTO_LAYOUTS[photos.length];
 
   return (
-    <div className="bg-cream rounded-xl shadow-md overflow-hidden grid grid-cols-1 lg:grid-cols-5">
-      {photos.length > 0 && (
-        <div className={`lg:col-span-2 grid gap-1 ${photos.length > 1 ? 'grid-cols-2' : 'grid-cols-1'}`}>
-          {photos.slice(0, 4).map((e) => (
-            <div key={e.id} className="relative overflow-hidden aspect-[4/3] lg:aspect-[4/5]">
+    <div className="bg-cream rounded-xl shadow-md overflow-hidden grid grid-cols-1 lg:grid-cols-5 lg:grid-rows-1 lg:h-[480px]">
+      {layout && (
+        <div className={`lg:col-span-2 grid gap-1 h-72 sm:h-96 lg:h-full ${layout.grid}`}>
+          {photos.map((e, index) => (
+            <div key={e.id} className={`relative overflow-hidden min-h-0 ${index === 0 ? layout.first : ''}`}>
               <img
-                src={cropImage(e.imageUrl, '4:5', 640)}
+                src={cropImage(e.imageUrl, '4:3', 800)}
                 alt={e.name}
                 loading="lazy"
                 className="w-full h-full object-cover"
@@ -200,7 +209,11 @@ function PromotionBlock({ events, isHiddenFn }) {
         </div>
       )}
 
-      <ul className={`${photos.length > 0 ? 'lg:col-span-3' : 'lg:col-span-5'} divide-y divide-lavender p-6`}>
+      <ul
+        className={`${
+          layout ? 'lg:col-span-3' : 'lg:col-span-5'
+        } divide-y divide-lavender p-6 mb-0 max-h-[28rem] lg:max-h-none lg:h-full overflow-y-auto`}
+      >
         {events.map((e) => {
           const hidden = isHiddenFn(e);
           return (
@@ -227,7 +240,7 @@ function PromotionBlock({ events, isHiddenFn }) {
                   </span>
                 )}
               </div>
-              {e.description && <p className="text-gray-700 text-sm">{e.description}</p>}
+              {e.description && <p className="text-gray-700 text-sm mb-0">{e.description}</p>}
             </li>
           );
         })}

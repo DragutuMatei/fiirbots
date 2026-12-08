@@ -28,6 +28,13 @@ const EMPTY_FORM = {
   hidden: false,
 };
 
+const CATEGORY_HINTS = {
+  eveniment: 'Apar pe ani, fiecare cu cartea lui. Pune aici doar evenimentele care au poză.',
+  anual: 'Edițiile cu aceeași serie apar împreună, într-o singură carte, cu poza celei mai recente ediții care are poză.',
+  promovare:
+    'Apar într-un singur bloc: primele 4 evenimente cu poză dau imaginile, iar toate apar în lista de lângă (care derulează dacă sunt multe).',
+};
+
 const uploadImageToCloudinary = async (file) => {
   const formData = new FormData();
   formData.append('file', file);
@@ -130,13 +137,20 @@ function ManageEvents() {
       imageUrl: event.imageUrl || '',
       hidden: Boolean(event.hidden),
     });
-    document.getElementById('admin-evenimente')?.scrollIntoView({ behavior: 'smooth' });
+    document.getElementById('admin-evenimente-form')?.scrollIntoView({ behavior: 'smooth' });
   };
 
   const resetForm = () => {
     setEditingId(null);
     setImageFile(null);
     setForm(EMPTY_FORM);
+  };
+
+  const startNew = (category) => {
+    setEditingId(null);
+    setImageFile(null);
+    setForm({ ...EMPTY_FORM, category });
+    document.getElementById('admin-evenimente-form')?.scrollIntoView({ behavior: 'smooth' });
   };
 
   const handleSubmit = async (e) => {
@@ -205,10 +219,6 @@ function ManageEvents() {
 
   const years = [...new Set(events.map(eventYear).filter(Boolean))].sort((a, b) => b - a);
   const seriesNames = [...new Set(events.filter((e) => eventCategory(e) === 'anual').map(eventSeries))].sort();
-  const categoryLabel = (event) => {
-    const label = EVENT_CATEGORIES.find((c) => c.key === eventCategory(event)).label;
-    return eventCategory(event) === 'anual' ? `${label} · ${eventSeries(event)}` : label;
-  };
   const publicCount = settings.sectionVisible ? events.filter((e) => !isEventHidden(e, settings)).length : 0;
   const input = 'w-full p-3 border border-gray-300 rounded-lg';
 
@@ -247,7 +257,7 @@ function ManageEvents() {
       </div>
 
       {/* ADAUGĂ / EDITEAZĂ */}
-      <div className="bg-white p-6 sm:p-8 rounded-xl shadow-lg mb-12">
+      <div id="admin-evenimente-form" className="bg-white p-6 sm:p-8 rounded-xl shadow-lg mb-12 scroll-mt-24">
         <h3 className="text-xl sm:text-2xl font-bold text-navy mb-6">
           {editingId ? 'Editează Eveniment' : 'Adaugă Eveniment'}
         </h3>
@@ -320,29 +330,52 @@ function ManageEvents() {
           </div>
         )}
 
-        <ul className="space-y-4">
-          {events.map((event) => (
-            <li key={event.id} className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 p-4 bg-gray-50 border border-gray-100 rounded-lg hover:shadow-md transition">
-              <div className="flex items-center gap-4">
-                {event.imageUrl ? (
-                  <img src={event.imageUrl} alt="" className="w-20 h-14 rounded object-cover shrink-0" />
-                ) : (
-                  <div className="w-20 h-14 rounded bg-gradient-to-br from-navy to-purple shrink-0 flex items-center justify-center text-cream text-xs">fără poză</div>
-                )}
-                <div>
-                  <div className="font-semibold text-gray-800 text-lg">{event.name}</div>
-                  <div className="text-sm text-gray-500">{event.date || event.sortDate}</div>
-                  <div className="text-xs text-purple font-medium">{categoryLabel(event)}</div>
-                </div>
+        {EVENT_CATEGORIES.map((category) => {
+          const items = events.filter((event) => eventCategory(event) === category.key);
+          if (loaded && events.length > 0 && items.length === 0 && category.key !== 'promovare') return null;
+          return (
+            <div key={category.key} className="mb-10 last:mb-0">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-2">
+                <h4 className="text-lg font-bold text-purple mb-0">
+                  {category.label} <span className="text-gray-400 font-normal">({items.length})</span>
+                </h4>
+                <button
+                  type="button"
+                  onClick={() => startNew(category.key)}
+                  className="bg-skyblue text-navy text-sm font-medium px-4 py-2 rounded-md hover:bg-opacity-90 transition"
+                >
+                  + Adaugă în această categorie
+                </button>
               </div>
-              <div className="flex flex-wrap w-full lg:w-auto gap-3 justify-end items-center">
-                <Toggle checked={!event.hidden} onChange={(v) => toggleEvent(event, v)} label="Vizibil" />
-                <button onClick={() => startEdit(event)} className="bg-yellow-500 text-white px-5 py-2 rounded-md font-medium hover:bg-yellow-600 transition">Editează</button>
-                <button onClick={() => handleDelete(event)} className="bg-red-500 text-white px-5 py-2 rounded-md font-medium hover:bg-red-600 transition">Șterge</button>
-              </div>
-            </li>
-          ))}
-        </ul>
+              <p className="text-xs text-gray-500 mb-4">{CATEGORY_HINTS[category.key]}</p>
+              <ul className="space-y-4">
+                {items.map((event) => (
+                  <li key={event.id} className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 p-4 bg-gray-50 border border-gray-100 rounded-lg hover:shadow-md transition">
+                    <div className="flex items-center gap-4">
+                      {event.imageUrl ? (
+                        <img src={event.imageUrl} alt="" className="w-20 h-14 rounded object-cover shrink-0" />
+                      ) : (
+                        <div className="w-20 h-14 rounded bg-gradient-to-br from-navy to-purple shrink-0 flex items-center justify-center text-cream text-xs">fără poză</div>
+                      )}
+                      <div>
+                        <div className="font-semibold text-gray-800 text-lg">{event.name}</div>
+                        <div className="text-sm text-gray-500">{event.date || event.sortDate}</div>
+                        {category.key === 'anual' && (
+                          <div className="text-xs text-purple font-medium">Serie: {eventSeries(event)}</div>
+                        )}
+                      </div>
+                    </div>
+                    <div className="flex flex-wrap w-full lg:w-auto gap-3 justify-end items-center">
+                      <Toggle checked={!event.hidden} onChange={(v) => toggleEvent(event, v)} label="Vizibil" />
+                      <button onClick={() => startEdit(event)} className="bg-yellow-500 text-white px-5 py-2 rounded-md font-medium hover:bg-yellow-600 transition">Editează</button>
+                      <button onClick={() => handleDelete(event)} className="bg-red-500 text-white px-5 py-2 rounded-md font-medium hover:bg-red-600 transition">Șterge</button>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          );
+        })}
       </div>
     </div>
   );

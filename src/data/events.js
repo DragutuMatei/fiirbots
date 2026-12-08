@@ -40,6 +40,30 @@ const events = [
     imageUrl: `${CLD}/v1796757894/thsdyu3xodxcsvap01j8.jpg`,
   },
   {
+    name: 'Metal Show & TIB 2025',
+    category: 'anual',
+    series: 'Metal Show & TIB',
+    date: 'mai 2025',
+    sortDate: '2025-05-15',
+    location: 'ROMEXPO, Pavilion B2, București',
+    description:
+      'Am reprezentat Facultatea de Inginerie Industrială și Robotică la standul FIIR din cadrul celui mai mare târg de tehnică industrială din România.',
+    highlights: ['Stand FIIR'],
+    imageUrl: '',
+  },
+  {
+    name: 'Metal Show & TIB 2024',
+    category: 'anual',
+    series: 'Metal Show & TIB',
+    date: 'mai 2024',
+    sortDate: '2024-05-15',
+    location: 'ROMEXPO, Pavilion B2, București',
+    description:
+      'Am reprezentat Facultatea de Inginerie Industrială și Robotică la standul FIIR din cadrul celui mai mare târg de tehnică industrială din România.',
+    highlights: ['Stand FIIR'],
+    imageUrl: '',
+  },
+  {
     name: 'Polifest 2026',
     category: 'anual',
     series: 'Polifest',
@@ -91,7 +115,7 @@ const events = [
     description:
       'Am adus tehnologia mai aproape de public printr-un stand interactiv, unde brațul robotic programat să joace șah a devenit rapid un partener de joc provocator pentru vizitatori.',
     highlights: ['ChessBot'],
-    imageUrl: '',
+    imageUrl: `${CLD}/v1796760287/itf376etujsgk0nycms2.webp`,
   },
   {
     name: 'Pro TV · Vorbește Lumea',
