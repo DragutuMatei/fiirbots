@@ -2,7 +2,9 @@ import React from 'react';
 import { useStats } from '../statsStore';
 
 function About() {
-  const stats = useStats();
+  const stats = useStats('about');
+  // Numărul de membri din text urmează statistica „membri activi” (fără „+”).
+  const membersCount = (stats.find((s) => s.key === 'members')?.value || '27').replace(/\D+$/, '');
 
   return (
     <section id="despre" className="py-20 bg-cream">
@@ -10,18 +12,15 @@ function About() {
         <h2 className="text-3xl md:text-4xl font-bold text-center text-navy mb-16 section-title">Despre FIIRBots</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
           <div>
+            <p className="text-purple text-xl font-semibold italic mb-6">„Foundation in Innovation and Research”</p>
             <p className="text-navy text-lg mb-6">
-              {/* FIIRBots este echipa de robotică a Facultății de Inginerie Industrială și Robotică din cadrul Universității Politehnica București, dedicată inovației și excelenței în domeniul roboticii. */}
-              FIIRBots este una dintre echipele de robotică susținute de Facultatea de Inginerie Industrială și Robotică, parte din departamentul Roboți și Sisteme de Producție, înființată în aprilie 2023 și în prezent este formată din peste 40 de studenți pasionați de robotică și inovație tehnologică.
+              FIIRBots este una dintre echipele de robotică susținute de Facultatea de Inginerie Industrială și Robotică (FIIR) din Universitatea Națională de Știință și Tehnologie POLITEHNICA București, parte din departamentul Roboți și Sisteme de Producție. Echipa a fost înființată în aprilie 2023 și este formată în prezent din {membersCount} de studenți pasionați de robotică și inovație tehnologică.
             </p>
             <p className="text-navy text-lg mb-6">
-              {/* Fondată în anul 2023, echipa noastră reunește studenți pasionați de robotică, automatizări și inteligență artificială, care lucrează împreună pentru a dezvolta soluții inovatoare și pentru a participa la competiții naționale și internaționale. */}
-              Echipa noastră își propune să dezvolte proiecte de robotică și nu numai, în general proiecte din domeniul STEM, contribuind atât la avansul educațional și dezvoltarea competențelor de lucru în echipă ale studenților, cât și la promovarea facultății. Acest obiectiv este posibil cu ajutorul îndrumării coordonatorului nostru și cu sprijinul unei echipe interdisciplinare de studenți.
+              Ne propunem să dezvoltăm proiecte de robotică și, în general, proiecte din domeniul STEAM, contribuind atât la dezvoltarea competențelor tehnice și de lucru în echipă ale studenților, cât și la promovarea facultății. Acest lucru este posibil datorită îndrumării coordonatorilor noștri și sprijinului unei echipe interdisciplinare de studenți.
             </p>
             <p className="text-navy text-lg">
-              {/* Misiunea noastră este de a promova educația STEM, de a dezvolta proiecte de robotică avansată și de a forma viitori ingineri cu competențe practice în domeniul roboticii și al tehnologiilor emergente. */}
-              În echipa noastră pot să aplice și sunt primiți studenți de la toate specializările Facultății de Inginerie Industrială și Robotică, inclusiv studenți de la alte facultăți din Universitatea Politehnica București și nu numai. Fiind o echipă multidisciplinară, primim studenți și din exteriorul universității deoarece FIIRBots este o echipă unde creativitatea și tehnologia se întâlnesc.
-
+              În echipă pot aplica studenți de la toate specializările FIIR, dar și de la alte facultăți din POLITEHNICA București și din alte universități. Astfel, FIIRBots este o echipă complexă, în care creativitatea și tehnologia se întâlnesc.
             </p>
           </div>
           <div className="bg-navy rounded-2xl p-8 shadow-xl">
@@ -68,9 +67,9 @@ function About() {
           <h3 className="text-2xl font-bold text-navy mb-6 text-center">Statistici FIIRBots</h3>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
             {stats.map((s) => (
-              <div key={s.key} className="bg-white p-6 rounded-xl shadow-md">
+              <div key={s.key} className="bg-white p-6 rounded-xl shadow-md flex flex-col items-center justify-center">
                 <span className="text-purple text-4xl font-bold block">{s.value}</span>
-                <span className="text-navy font-medium">{s.label}</span>
+                <span className="text-navy font-medium leading-snug mt-1">{s.label}</span>
               </div>
             ))}
           </div>

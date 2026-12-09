@@ -5,6 +5,8 @@ import { auth, isAdminEmail } from './firebase';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
+import Impact from './components/Impact';
+import Research from './components/Research';
 import Projects from './components/Projects';
 import Competitions from './components/Competitions';
 import Events from './components/Events';
@@ -27,7 +29,9 @@ function Home() {
     <>
       <Hero />
       <About />
+      <Impact />
       <Projects />
+      <Research />
       <Competitions />
       <Events />
       <Team />

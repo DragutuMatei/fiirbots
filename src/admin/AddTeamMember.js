@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { db } from '../firebase';
-import { collection, addDoc, serverTimestamp } from 'firebase/firestore'; 
+import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
+import { MEMBER_GROUPS } from '../teamStore';
 
 function AddTeamMember({ onAdd }) {
   const [name, setName] = useState('');
@@ -10,6 +11,8 @@ function AddTeamMember({ onAdd }) {
   const [linkedin, setLinkedin] = useState('');
   const [twitter, setTwitter] = useState('');
   const [order, setOrder] = useState('');
+  const [group, setGroup] = useState('membru');
+  const [description, setDescription] = useState('');
   const [isUploading, setIsUploading] = useState(false); 
 
   const uploadImageToCloudinary = async (file) => {
@@ -48,13 +51,15 @@ function AddTeamMember({ onAdd }) {
           twitter: twitter || null
         },
         order: order ? Number(order) : 999,
+        group,
+        description: description.trim(),
         createdAt: serverTimestamp()
       });
 
       alert('Membru adăugat cu succes!');
       
       // Golim formularul
-      setName(''); setRole(''); setImageFile(null); setFacebook(''); setLinkedin(''); setTwitter(''); setOrder('');
+      setName(''); setRole(''); setImageFile(null); setFacebook(''); setLinkedin(''); setTwitter(''); setOrder(''); setGroup('membru'); setDescription('');
       
       // Dăm semnal către Admin.js să facă refresh la listă
       if (onAdd) onAdd(); 
@@ -71,8 +76,13 @@ function AddTeamMember({ onAdd }) {
       <h3 className="text-xl sm:text-2xl font-bold text-navy mb-6">Adaugă Membru Echipă</h3>
       <form onSubmit={handleSubmit} className="space-y-4">
         <input type="text" placeholder="Nume" className="w-full p-3 border border-gray-300 rounded-lg" value={name} onChange={(e) => setName(e.target.value)} required />
-        <input type="text" placeholder="Rol" className="w-full p-3 border border-gray-300 rounded-lg" value={role} onChange={(e) => setRole(e.target.value)} required />
+        <input type="text" placeholder="Rol / facultate (ex. FIIR – Sisteme de Producție Digitale, anul I)" className="w-full p-3 border border-gray-300 rounded-lg" value={role} onChange={(e) => setRole(e.target.value)} required />
         
+        <select className="w-full p-3 border border-gray-300 rounded-lg" value={group} onChange={(e) => setGroup(e.target.value)}>
+          {MEMBER_GROUPS.map((g) => <option key={g.key} value={g.key}>Grupă: {g.label}</option>)}
+        </select>
+        <textarea placeholder="Descriere (opțional)" rows={4} className="w-full p-3 border border-gray-300 rounded-lg" value={description} onChange={(e) => setDescription(e.target.value)} />
+
         <div className="w-full p-3 border border-gray-300 rounded-lg bg-gray-50">
           <label className="text-sm text-gray-600 block mb-1">Încarcă Fotografie (Cloudinary)</label>
           <input type="file" accept="image/*" onChange={(e) => setImageFile(e.target.files[0])} />
@@ -80,8 +90,7 @@ function AddTeamMember({ onAdd }) {
 
         <input type="url" placeholder="Link Facebook (opțional)" className="w-full p-3 border border-gray-300 rounded-lg" value={facebook} onChange={(e) => setFacebook(e.target.value)} />
         <input type="url" placeholder="Link LinkedIn (opțional)" className="w-full p-3 border border-gray-300 rounded-lg" value={linkedin} onChange={(e) => setLinkedin(e.target.value)} />
-        <input type="url" placeholder="Link Twitter (opțional)" className="w-full p-3 border border-gray-300 rounded-lg" value={twitter} onChange={(e) => setTwitter(e.target.value)} />
-        <input type="number" placeholder="Ordine afișare (1, 2, 3...)" className="w-full p-3 border border-gray-300 rounded-lg" value={order} onChange={(e) => setOrder(e.target.value)} min="1" />
+        <input type="number" placeholder="Ordine în grupă (opțional; gol = alfabetic)" className="w-full p-3 border border-gray-300 rounded-lg" value={order} onChange={(e) => setOrder(e.target.value)} min="1" />
         
         <button type="submit" disabled={isUploading} className={`bg-skyblue text-navy font-bold px-6 py-3 rounded-lg transition w-full sm:w-auto ${isUploading ? 'opacity-50' : 'hover:bg-opacity-90'}`}>
           {isUploading ? 'Se încarcă...' : 'Adaugă Membru'}

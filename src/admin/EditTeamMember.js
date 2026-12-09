@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { db } from '../firebase';
 import { doc, getDoc, updateDoc } from 'firebase/firestore'; 
 import { useNavigate, useParams } from 'react-router-dom';
+import { MEMBER_GROUPS, memberGroup } from '../teamStore';
 
 function EditTeamMember() {
   const [name, setName] = useState('');
@@ -16,6 +17,9 @@ function EditTeamMember() {
   const [linkedin, setLinkedin] = useState('');
   const [twitter, setTwitter] = useState('');
   const [order, setOrder] = useState('');
+  const [group, setGroup] = useState('membru');
+  const [description, setDescription] = useState('');
+  const [hidden, setHidden] = useState(false);
   
   const [isUploading, setIsUploading] = useState(false);
   const navigate = useNavigate();
@@ -37,6 +41,9 @@ function EditTeamMember() {
           setLinkedin(data.socialLinks?.linkedin || '');
           setTwitter(data.socialLinks?.twitter || '');
           setOrder(data.order !== undefined && data.order !== 999 ? data.order : '');
+          setGroup(memberGroup(data));
+          setDescription(data.description || '');
+          setHidden(Boolean(data.hidden));
         } else {
           alert('Membrul nu a fost găsit!');
           navigate('/admin');
@@ -92,7 +99,10 @@ function EditTeamMember() {
           linkedin: linkedin || null,
           twitter: twitter || null
         },
-        order: order ? Number(order) : 999 
+        order: order ? Number(order) : 999,
+        group,
+        description: description.trim(),
+        hidden,
       });
 
       alert('Membru actualizat cu succes!');
@@ -117,8 +127,22 @@ function EditTeamMember() {
                 <input type="text" className="form-control" value={name} onChange={(e) => setName(e.target.value)} required />
               </div>
               <div className="mb-3">
-                <label className="form-label">Rol</label>
+                <label className="form-label">Rol / facultate (ex. FIIR – Sisteme de Producție Digitale, anul I)</label>
                 <input type="text" className="form-control" value={role} onChange={(e) => setRole(e.target.value)} required />
+              </div>
+              <div className="mb-3">
+                <label className="form-label">Grupă pe site</label>
+                <select className="form-control" value={group} onChange={(e) => setGroup(e.target.value)}>
+                  {MEMBER_GROUPS.map((g) => <option key={g.key} value={g.key}>{g.label}</option>)}
+                </select>
+              </div>
+              <div className="mb-3">
+                <label className="form-label">Descriere (opțional)</label>
+                <textarea className="form-control" rows={5} value={description} onChange={(e) => setDescription(e.target.value)} />
+              </div>
+              <div className="mb-3 form-check">
+                <input type="checkbox" className="form-check-input" id="hiddenMember" checked={hidden} onChange={(e) => setHidden(e.target.checked)} />
+                <label className="form-check-label" htmlFor="hiddenMember">Ascunde de pe site (rămâne în baza de date)</label>
               </div>
               
               {/* NOU: Secțiunea pentru imagine (afișează statusul curent și permite upload nou) */}
@@ -149,11 +173,7 @@ function EditTeamMember() {
                 <input type="text" className="form-control" value={linkedin} onChange={(e) => setLinkedin(e.target.value)} />
               </div>
               <div className="mb-3">
-                <label className="form-label">Link Twitter (opțional)</label>
-                <input type="text" className="form-control" value={twitter} onChange={(e) => setTwitter(e.target.value)} />
-              </div>
-              <div className="mb-3">
-                <label className="form-label">Ordine afișare (1 apare primul)</label>
+                <label className="form-label">Ordine în grupă (opțional; gol = alfabetic)</label>
                 <input type="number" className="form-control" value={order} onChange={(e) => setOrder(e.target.value)} min="1" />
               </div>
               

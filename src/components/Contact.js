@@ -19,8 +19,8 @@ function Contact() {
                   <h4 className="text-navy font-semibold text-lg">Adresă</h4>
                   <p className="text-gray-700">
                     Facultatea de Inginerie Industrială și Robotică<br />
-                    Universitatea Politehnica București<br />
-                    Splaiul Independenței 313, București
+                    Universitatea POLITEHNICA București<br />
+                    Splaiul Independenței 313, București, sala CE 304B
                   </p>
                 </div>
               </div>
@@ -33,7 +33,7 @@ function Contact() {
                 </div>
                 <div>
                   <h4 className="text-navy font-semibold text-lg">Email</h4>
-                  <p className="text-gray-700">contact@fiirbots.ro</p>
+                  <a href="mailto:contact@fiirbots.ro" className="text-gray-700 hover:text-purple">contact@fiirbots.ro</a>
                 </div>
               </div>
               {/* <div className="flex items-start">
@@ -62,16 +62,22 @@ function Contact() {
             <div className="mt-8">
               <h4 className="text-navy font-semibold text-lg mb-4">Urmărește-ne</h4>
               <div className="flex space-x-4">
-                <a href="https://facebook.com/fiirbots" className="bg-navy text-skyblue p-3 rounded-full hover:bg-purple transition">
+                <a href="https://www.facebook.com/fiirbots" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="bg-navy text-skyblue p-3 rounded-full hover:bg-purple transition">
                   <i className="fab fa-facebook-f w-6 h-6" />
                 </a>
-                <a href="https://linkedin.com/company/fiirbots" className="bg-navy text-skyblue p-3 rounded-full hover:bg-purple transition">
+                <a href="https://www.instagram.com/fiirbots/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="bg-navy text-skyblue p-3 rounded-full hover:bg-purple transition">
+                  <i className="fab fa-instagram w-6 h-6" />
+                </a>
+                <a href="https://www.linkedin.com/company/fiirbots" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="bg-navy text-skyblue p-3 rounded-full hover:bg-purple transition">
                   <i className="fab fa-linkedin-in w-6 h-6" />
                 </a>
-                <a href="https://github.com/fiirbots" className="bg-navy text-skyblue p-3 rounded-full hover:bg-purple transition">
+                <a href="https://github.com/fiirbots" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="bg-navy text-skyblue p-3 rounded-full hover:bg-purple transition">
                   <i className="fab fa-github w-6 h-6" />
                 </a>
               </div>
+              <a href="https://linktr.ee/FIIRBots_Research" target="_blank" rel="noopener noreferrer" className="inline-block mt-4 text-purple font-semibold hover:text-navy">
+                Cercetare – toate lucrările: linktr.ee/FIIRBots_Research
+              </a>
             </div>
           </div>
           <div className="hidden md:flex justify-center">
