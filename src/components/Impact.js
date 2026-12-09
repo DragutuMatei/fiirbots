@@ -1,5 +1,11 @@
 import React, { useState } from 'react';
+import { useAuthState } from 'react-firebase-hooks/auth';
+import { auth, isAdminEmail } from '../firebase';
 import { useStats } from '../statsStore';
+import { useAlumni } from '../alumniStore';
+import { useSections } from '../sectionsStore';
+import HorizontalScroller from './HorizontalScroller';
+import HiddenSectionNotice from './HiddenSectionNotice';
 
 const OFFERS = [
   ['Învățare prin proiecte reale', 'proiectare 3D, fabricație aditivă, electronică, programare, Computer Vision, IoT, AI, Realitate Augmentată, Realitate Virtuală și Digital Twin – aplicate pe roboți sau proiecte de cercetare care funcționează sau care demonstrează conceptul unei idei.'],
@@ -32,14 +38,6 @@ const SOFT_SKILLS = [
   ['Organizare de evenimente și comunicare vizuală', 'pregătirea standurilor, realizarea materialelor promoționale și promovarea echipei și a facultății în mediul online.'],
 ];
 
-const ALUMNI = [
-  ['Ștefan Cula', 'a fost în echipă încă de la înființare. A absolvit licența în robotică și masterul Managementul Întreprinderilor Industriale Virtuale, iar acum este doctorand și asistent universitar și își dorește să rămână în învățământul superior. La SDMC 2026 a primit o mențiune la secțiunea doctorat.'],
-  ['Bogdan Costea', 'este doctorand în Physical AI și Robotics Software Engineer. Conduce echipa de robotică ce dezvoltă aplicații pentru roboți umanoizi, quadrupezi și drone. Dezvoltă și aplicații de analiză a datelor și oferă servicii de consultanță în inginerie robotică (ROS 2, C++, IoT).'],
-  ['Mihail Hanga', 'este masterand la Managementul Întreprinderilor Industriale Virtuale și cadru didactic asociat la POLITEHNICA București. Lucrează ca cercetător în două proiecte: ASSET-IXC (PNRR/IPCEI), la POLITEHNICA București, și PABLO – roboți autonomi pentru livrare urbană, la Institutul de Mecanică a Solidelor al Academiei Române. Cercetarea lui acoperă controlul roboților prin Digital Twin, IoT și Computer Vision, iar mai recent locomoția roboților umanoizi prin reinforcement learning. Este coautor a 11 articole științifice: 2 în Applied Sciences (MDPI, Q1), 4 în reviste și conferințe internaționale indexate și 5 în Journal of Industrial Engineering and Robotics. A obținut 7 distincții la SCSS, SDMC și TeChallenge, printre care două Premii I la SCSS 2026.'],
-  ['Teodor Nașu', 'este student în anul IV la Informatică Aplicată în Ingineria Industrială și face parte din FIIRBots încă de la înființare, în departamentul de programare. Lucrează în proiectul de cercetare ASSET-IXC (PNRR/IPCEI), la POLITEHNICA București. Este coautor a 4 articole științifice: unul în Applied Sciences (MDPI, Q1), unul la conferința internațională ICMaS 2025 și 2 în Journal of Industrial Engineering and Robotics, dintre care unul ca prim autor. A câștigat Premiul I la SCSS 2026 cu „Prototip IoT pentru securitatea și monitorizarea personalului în fabrici folosind unde radio”, locul 2 la SCSS 2025, Premiul special COMAU la SDMC 2025 și o mențiune la TeChallenge 2024. Alături de Mihail Hanga a programat ChessBot, prezentat la Pro TV în emisiunea iLikeIT.'],
-  ['Matei Drăguțu', 'este student în anul IV la Informatică Aplicată în Ingineria Industrială și voluntar în OSFIIR și FIIRBots. Lucrează în proiectul de cercetare ASSET-IXC (PNRR/IPCEI), la POLITEHNICA București. Este coautor a 3 articole științifice: unul în International Journal of Modeling and Optimization, despre monitorizarea roboților colaborativi prin AR/VR și Digital Twin, și 2 în Journal of Industrial Engineering and Robotics. A câștigat Premiul I la SCSS 2026, locul 2 la SCSS 2025, Premiul special COMAU la SDMC 2025 și o mențiune la TeChallenge 2024, în echipă cu Teodor Nașu și Mihail Hanga.'],
-  ['Eduard Uleanu și David Molnoș-Velcea', 'se pregătesc să continue cu un master în Suedia, după trei premii obținute împreună la SDMC și SCSS.'],
-];
 
 function SkillList({ title, items }) {
   return (
@@ -59,6 +57,11 @@ function SkillList({ title, items }) {
 function Impact() {
   const stats = useStats('impact');
   const [showSkills, setShowSkills] = useState(false);
+  const alumni = useAlumni();
+  const sections = useSections();
+  const [user] = useAuthState(auth);
+  const isAdmin = Boolean(user?.email && isAdminEmail(user.email));
+  const showAlumni = alumni.length > 0 && (sections.alumniVisible || isAdmin);
 
   return (
     <section id="impact" className="py-20 bg-white">
@@ -77,33 +80,34 @@ function Impact() {
           ))}
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 mb-12">
-          <div>
-            <h3 className="text-2xl font-bold text-navy mb-6">Ce îți oferă echipa</h3>
-            <ul className="space-y-4">
-              {OFFERS.map(([lead, text]) => (
-                <li key={lead} className="flex items-start">
-                  <span className="bg-purple text-cream rounded-full w-2 h-2 mt-3 mr-3 shrink-0" />
-                  <p className="text-gray-700 leading-relaxed">
-                    <span className="font-semibold text-navy">{lead}:</span> {text}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h3 className="text-2xl font-bold text-navy mb-6">Unde au ajuns membrii echipei</h3>
-            <ul className="space-y-4">
-              {ALUMNI.map(([name, text]) => (
-                <li key={name} className="bg-lavender bg-opacity-30 rounded-xl p-4">
-                  <p className="text-gray-700 leading-relaxed">
-                    <span className="font-semibold text-navy">{name}</span> {text}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </div>
+        <div className="mb-14">
+          <h3 className="text-2xl font-bold text-navy mb-6">Ce îți oferă echipa</h3>
+          <ul className="grid grid-cols-1 lg:grid-cols-2 gap-x-10 gap-y-4">
+            {OFFERS.map(([lead, text]) => (
+              <li key={lead} className="flex items-start">
+                <span className="bg-purple text-cream rounded-full w-2 h-2 mt-3 mr-3 shrink-0" />
+                <p className="text-gray-700 leading-relaxed">
+                  <span className="font-semibold text-navy">{lead}:</span> {text}
+                </p>
+              </li>
+            ))}
+          </ul>
         </div>
+
+        {showAlumni && (
+          <div className="mb-14">
+            {!sections.alumniVisible && <HiddenSectionNotice name="Partea „Unde au ajuns membrii echipei”" where="Unde au ajuns membrii" />}
+            <h3 className="text-2xl font-bold text-navy mb-6">Unde au ajuns membrii echipei</h3>
+            <HorizontalScroller>
+              {alumni.map((a, i) => (
+                <div key={`${a.name}-${i}`} className="h-full bg-lavender bg-opacity-30 rounded-xl p-6">
+                  <p className="font-bold text-navy text-lg mb-2">{a.name}</p>
+                  <p className="text-gray-700 leading-relaxed">{a.text}</p>
+                </div>
+              ))}
+            </HorizontalScroller>
+          </div>
+        )}
 
         <div className="bg-navy rounded-2xl p-8 shadow-xl mb-8">
           <p className="text-cream text-lg leading-relaxed mb-4">

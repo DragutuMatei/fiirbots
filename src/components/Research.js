@@ -1,5 +1,10 @@
 import React, { useState } from 'react';
+import { useAuthState } from 'react-firebase-hooks/auth';
+import { auth, isAdminEmail } from '../firebase';
 import { ARTICLE_CATEGORIES, useResearch } from '../researchStore';
+import { useSections } from '../sectionsStore';
+import HorizontalScroller from './HorizontalScroller';
+import HiddenSectionNotice from './HiddenSectionNotice';
 
 const RESEARCH_LINK = 'https://linktr.ee/FIIRBots_Research';
 
@@ -7,10 +12,16 @@ function Research() {
   const { articles, awards } = useResearch();
   const [showAllAwards, setShowAllAwards] = useState(false);
   const visibleAwards = showAllAwards ? awards : awards.slice(0, 6);
+  const sections = useSections();
+  const [user] = useAuthState(auth);
+  const isAdmin = Boolean(user?.email && isAdminEmail(user.email));
+
+  if (!sections.researchVisible && !isAdmin) return null;
 
   return (
     <section id="cercetare" className="py-20 bg-white">
       <div className="container mx-auto px-6">
+        {!sections.researchVisible && <HiddenSectionNotice name="Secțiunea Cercetare și publicații" where="Cercetare și publicații" />}
         <h2 className="text-3xl md:text-4xl font-bold text-center text-navy mb-6 section-title">Cercetare și publicații</h2>
         <p className="text-gray-700 text-lg text-center max-w-3xl mx-auto mb-12">
           Pe lângă competițiile de robotică, membrii FIIRBots transformă proiectele în lucrări științifice. Studenții își susțin lucrările la Sesiunea de Comunicări Științifice Studențești și la Student Design &amp; Manufacturing Competition, iar cele mai valoroase rezultate sunt publicate, împreună cu coordonatorii, în reviste și conferințe internaționale, cu teme precum Digital Twin, IIoT, Realitate Augmentată și Virtuală, Computer Vision, soft robotics și fabricație aditivă.
@@ -26,9 +37,9 @@ function Research() {
             return (
               <div key={cat.key}>
                 <h4 className="text-lg font-semibold text-purple mb-4">{cat.label}</h4>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <HorizontalScroller>
                   {list.map((a, i) => (
-                    <div key={`${a.title}-${i}`} className="bg-cream rounded-xl p-5 shadow-md flex flex-col">
+                    <div key={`${a.title}-${i}`} className="h-full bg-cream rounded-xl p-5 shadow-md flex flex-col">
                       <p className="font-semibold text-navy leading-snug mb-2">„{a.title}”</p>
                       {a.authors && <p className="text-sm text-gray-600 mb-1">{a.authors}</p>}
                       <p className="text-sm text-gray-700 mb-3">
@@ -47,7 +58,7 @@ function Research() {
                       )}
                     </div>
                   ))}
-                </div>
+                </HorizontalScroller>
               </div>
             );
           })}

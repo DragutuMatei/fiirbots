@@ -4,13 +4,17 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuthState } from 'react-firebase-hooks/auth';
 import { auth, isAdminEmail } from '../firebase';
 import { useEventsSettings } from '../eventsStore';
+import { useSections } from '../sectionsStore';
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const user = auth.currentUser;
   const [authUser] = useAuthState(auth);
   const eventsSettings = useEventsSettings();
-  const showEvents = Boolean(eventsSettings?.sectionVisible || (authUser?.email && isAdminEmail(authUser.email)));
+  const isAdmin = Boolean(authUser?.email && isAdminEmail(authUser.email));
+  const showEvents = Boolean(eventsSettings?.sectionVisible || isAdmin);
+  const sections = useSections();
+  const showResearch = Boolean(sections.researchVisible || isAdmin);
   const navigate = useNavigate();
 
   const handleSignOut = async () => {
@@ -68,7 +72,7 @@ function Navbar() {
         <div className="hidden lg:flex items-center space-x-6 xl:space-x-8">
           <ScrollLink to="despre" smooth={true} duration={500} className="nav-link text-cream hover:text-skyblue transition cursor-pointer">Despre</ScrollLink>
           <ScrollLink to="proiecte" smooth={true} duration={500} className="nav-link text-cream hover:text-skyblue transition cursor-pointer">Proiecte</ScrollLink>
-          <ScrollLink to="cercetare" smooth={true} duration={500} className="nav-link text-cream hover:text-skyblue transition cursor-pointer">Cercetare</ScrollLink>
+          {showResearch && <ScrollLink to="cercetare" smooth={true} duration={500} className="nav-link text-cream hover:text-skyblue transition cursor-pointer">Cercetare</ScrollLink>}
           <ScrollLink to="competitii" smooth={true} duration={500} className="nav-link text-cream hover:text-skyblue transition cursor-pointer">Competiții</ScrollLink>
           {showEvents && <ScrollLink to="evenimente" smooth={true} duration={500} className="nav-link text-cream hover:text-skyblue transition cursor-pointer">Evenimente</ScrollLink>}
           <ScrollLink to="echipa" smooth={true} duration={500} className="nav-link text-cream hover:text-skyblue transition cursor-pointer">Echipa</ScrollLink>
@@ -94,7 +98,7 @@ function Navbar() {
           <div className="flex flex-col space-y-4">
             <ScrollLink to="despre" smooth={true} duration={500} className="text-cream hover:text-skyblue transition cursor-pointer" onClick={() => setIsOpen(false)}>Despre</ScrollLink>
             <ScrollLink to="proiecte" smooth={true} duration={500} className="text-cream hover:text-skyblue transition cursor-pointer" onClick={() => setIsOpen(false)}>Proiecte</ScrollLink>
-            <ScrollLink to="cercetare" smooth={true} duration={500} className="text-cream hover:text-skyblue transition cursor-pointer" onClick={() => setIsOpen(false)}>Cercetare</ScrollLink>
+            {showResearch && <ScrollLink to="cercetare" smooth={true} duration={500} className="text-cream hover:text-skyblue transition cursor-pointer" onClick={() => setIsOpen(false)}>Cercetare</ScrollLink>}
             <ScrollLink to="competitii" smooth={true} duration={500} className="text-cream hover:text-skyblue transition cursor-pointer" onClick={() => setIsOpen(false)}>Competiții</ScrollLink>
             {showEvents && <ScrollLink to="evenimente" smooth={true} duration={500} className="text-cream hover:text-skyblue transition cursor-pointer" onClick={() => setIsOpen(false)}>Evenimente</ScrollLink>}
             <ScrollLink to="echipa" smooth={true} duration={500} className="text-cream hover:text-skyblue transition cursor-pointer" onClick={() => setIsOpen(false)}>Echipa</ScrollLink>

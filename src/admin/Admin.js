@@ -11,6 +11,7 @@ import AddCompetition from './AddCompetition';
 import ManageEvents from './ManageEvents';
 import ManageStats from './ManageStats';
 import ManageResearch from './ManageResearch';
+import ManageAlumni from './ManageAlumni';
 
 function Admin() {
   const navigate = useNavigate();
@@ -195,7 +196,10 @@ function Admin() {
         </div>
 
         {/* STATISTICI */}
-        <ManageStats counts={{ members: members.length, projects: projects.length, competitions: competitions.length }} />
+        <ManageStats counts={{ members: members.filter((m) => !m.hidden).length, projects: projects.length, competitions: competitions.length }} />
+
+        {/* UNDE AU AJUNS MEMBRII */}
+        <ManageAlumni />
 
         {/* CERCETARE */}
         <ManageResearch />

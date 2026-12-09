@@ -36,7 +36,7 @@ function ManageStats({ counts = {} }) {
   };
 
   const hints = {
-    members: counts.members != null && `${counts.members} persoane pe pagina Echipă (cu coordonatorii)`,
+    members: counts.members != null && `${counts.members} persoane vizibile pe pagina Echipă (cu coordonatorii)`,
     projects: counts.projects != null && `${counts.projects} proiecte pe site`,
     competitions: counts.competitions != null && `${counts.competitions} intrări la Competiții (o ediție poate avea mai multe)`,
   };
